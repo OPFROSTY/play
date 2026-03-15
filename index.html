@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Notáveis Play - Feira de Matemática</title>
+  <style>
+    :root {
+      --surface: #ffffff;
+      --surface-2: #f8fbff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --seduc-blue: #0b63ce;
+      --seduc-blue-2: #2c7be5;
+      --seduc-yellow: #f7c948;
+      --seduc-yellow-2: #ffd76a;
+      --green: #16a34a;
+      --red: #dc2626;
+      --fontScale: 1;
+      --motion: 1;
+      --letterSpace: 0;
+      --lineHeight: 1.5;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(11,99,206,.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(247,201,72,.18), transparent 25%),
+        linear-gradient(180deg, #ffffff, #f8fbff 55%, #f8fafc 100%);
+      color: var(--text);
+      font-size: calc(16px * var(--fontScale));
+      line-height: var(--lineHeight);
+      letter-spacing: var(--letterSpace);
+      overflow-x: hidden;
+    }
+
+    body.high-contrast {
+      --surface: #000;
+      --surface-2: #111;
+      --text: #fff;
+      --muted: #fff;
+      --line: #fff;
+      --shadow: none;
+      background: #000;
+    }
+
+    body.dyslexia-friendly {
+      font-family: Verdana, Tahoma, sans-serif;
+      --letterSpace: .03em;
+      --lineHeight: 1.75;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { --motion: 0; }
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .screen {
+      min-height: 100vh;
+      display: none;
+      flex-direction: column;
+      padding: 18px 16px 26px;
+      animation: fadeIn calc(.28s * var(--motion)) ease;
+    }
+    .screen.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      color: var(--seduc-blue);
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--seduc-blue), var(--seduc-blue-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 10px 20px rgba(11,99,206,.22);
+    }
+
+    .icon-btn, .btn {
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform calc(.18s * var(--motion)) ease, opacity .2s ease;
+    }
+    .icon-btn:active, .btn:active { transform: scale(.98); }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 24px 20px;
+      background:
+        radial-gradient(circle at top right, rgba(247,201,72,.28), transparent 32%),
+        linear-gradient(145deg, #ffffff, #f5faff);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -22px;
+      top: -22px;
+      width: 130px;
+      height: 130px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(247,201,72,.28), rgba(11,99,206,.12));
+    }
+    .hero h1, .hero p, .chips { position: relative; z-index: 1; }
+    .hero h1 { margin: 0 0 8px; font-size: 2rem; line-height: 1.05; }
+    .hero p { margin: 0; color: var(--muted); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip {
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 800;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--seduc-blue);
+    }
+
+    .btn {
+      width: 100%;
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 1rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--seduc-blue), var(--seduc-blue-2));
+      box-shadow: 0 12px 24px rgba(11,99,206,.25);
+    }
+    .btn.secondary {
+      background: linear-gradient(135deg, #f8fbff, #eef5ff);
+      color: var(--seduc-blue);
+      border: 1px solid rgba(11,99,206,.14);
+      box-shadow: none;
+    }
+    .btn.yellow {
+      background: linear-gradient(135deg, var(--seduc-yellow), var(--seduc-yellow-2));
+      color: #3b2d00;
+      box-shadow: 0 12px 24px rgba(247,201,72,.30);
+    }
+    .btn.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+
+    .stack { display: grid; gap: 12px; }
+    .stack-lg { display: grid; gap: 16px; }
+
+    .section-card {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .section-title { font-size: 1rem; font-weight: 900; margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .small-note { font-size: .88rem; color: var(--muted); }
+
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .character-card {
+      border: 2px solid transparent;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #ffffff, #f4f7fb);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      overflow: hidden;
+      padding: 8px;
+      text-align: center;
+    }
+    .character-card.selected {
+      border-color: var(--seduc-blue);
+      transform: scale(1.02);
+    }
+    .character-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: 16px;
+      background: #f8fbff;
+      border: 1px solid var(--line);
+    }
+    .character-card span {
+      display: block;
+      margin-top: 6px;
+      font-size: .72rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .preview-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .preview-image-box {
+      border-radius: 24px;
+      background: linear-gradient(145deg, #ffffff, #f6faff);
+      border: 1px solid var(--line);
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+    .preview-image-box img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+      border-radius: 18px;
+      background: #f8fbff;
+      border: 1px solid var(--line);
+    }
+    .preview-info { display: grid; gap: 8px; }
+    .preview-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-weight: 800;
+      font-size: .82rem;
+      width: fit-content;
+    }
+
+    .input, .select {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 15px 14px;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--seduc-blue);
+      box-shadow: 0 0 0 4px rgba(11,99,206,.12);
+    }
+
+    .player-card {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .player-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--seduc-blue), var(--seduc-blue-2));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.35);
+      box-shadow: 0 8px 18px rgba(11,99,206,.22);
+    }
+    .player-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #fff;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(247,201,72,.22);
+      color: #6a4e00;
+      font-weight: 900;
+      font-size: .9rem;
+    }
+
+    .stats-grid, .families-grid, .access-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .families-grid { grid-template-columns: repeat(2, 1fr); }
+    .access-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-card {
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-card strong { display: block; font-size: 1.4rem; margin-bottom: 4px; }
+
+    .progress-wrap {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #ffffff, #f8fbff);
+      border: 1px solid var(--line);
+    }
+    .progress-bar {
+      height: 14px;
+      border-radius: 999px;
+      background: #edf2f7;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-top: 8px;
+    }
+    .progress-bar span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--seduc-blue), var(--seduc-yellow));
+      transition: width .3s ease;
+    }
+
+    .game-shell {
+      display: grid;
+      gap: 12px;
+      padding-bottom: 92px;
+    }
+    .game-header {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #f8fbff;
+      border: 1px solid var(--line);
+      color: var(--seduc-blue);
+      font-weight: 800;
+      font-size: .86rem;
+    }
+    .equation-card {
+      padding: 18px;
+      background:
+        radial-gradient(circle at top right, rgba(247,201,72,.18), transparent 30%),
+        linear-gradient(145deg, #ffffff, #f9fbff);
+    }
+    .equation-meta {
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 10px;
+      font-size: .92rem;
+    }
+    .equation-text {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+    .message {
+      min-height: 24px;
+      font-weight: 800;
+      font-size: .95rem;
+    }
+    .message.ok { color: var(--green); }
+    .message.error { color: var(--red); }
+    .message.info { color: var(--seduc-blue); }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .small-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-size: .85rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .hint-box, .solution-box, .teacher-box {
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      width: min(448px, calc(100% - 18px));
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226,232,240,.9);
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(15,23,42,.12);
+      padding: 8px;
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      z-index: 50;
+    }
+    .bottom-nav.show { display: grid; }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 18px;
+      padding: 10px 6px;
+      font-size: .78rem;
+      font-weight: 800;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+      justify-items: center;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: linear-gradient(145deg, #eef6ff, #fff8df);
+      color: var(--seduc-blue);
+    }
+
+    .history-item {
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+      white-space: nowrap;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 380px) {
+      .equation-text { font-size: 1.35rem; }
+      .toolbar-row { grid-template-columns: repeat(2, 1fr); }
+      .families-grid, .access-grid { grid-template-columns: 1fr 1fr; }
+      .character-grid { grid-template-columns: repeat(3, 1fr); }
+      .preview-shell { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="srAnnouncer" class="sr-only" aria-live="assertive"></div>
+
+    <section id="screenProfile" class="screen active" aria-label="Criação de personagem">
+      <div class="topbar">
+        <div class="brand">
+         
+        </div>
+
+      </div>
+
+
+      <div class="section-card">
+        <h2 class="section-title">Prévia do personagem</h2>
+        <div class="preview-shell">
+          <div class="preview-image-box">
+            <img id="characterPreview" src="assets/personagens/einstein/base.png" alt="Prévia do personagem" />
+          </div>
+          <div class="preview-info">
+            <div class="preview-tag" id="selectedCharacterTag">👤 Personagem: Einstein</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">Escolha o personagem</h2>
+        <div class="character-grid" id="characterGrid"></div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">Seu apelido</h2>
+        <input id="playerName" class="input" type="text" maxlength="18" placeholder="Ex.: Neto, Ray, Gabi..." />
+        <div class="small-note" style="margin-top:10px;">Só precisa do apelido. Sem login, sem conta, sem complicação.</div>
+      </div>
+
+      <div class="stack-lg">
+        <button class="btn" id="btnCreateProfile">Entrar no jogo</button>
+        <button class="btn secondary" id="btnRandomProfile">Aleatório rápido</button>
+      </div>
+    </section>
+
+    <section id="screenHome" class="screen" aria-label="Lobby do jogador">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-badge">N</div>
+          <div>
+            <div>Lobby</div>
+            <small class="muted">Pronto para jogar</small>
+          </div>
+        </div>
+        <button class="icon-btn" id="btnOpenSettings" aria-label="Abrir ajustes">⚙️</button>
+      </div>
+
+      <div class="player-card card">
+        <div class="player-avatar" id="homeAvatar"><img id="homeAvatarImg" src="assets/personagens/einstein/base.png" alt="Avatar do jogador" /></div>
+        <div style="flex:1; min-width:0;">
+          <strong id="homeName" style="display:block; font-size:1.1rem;">Jogador</strong>
+          <div class="muted">Seu personagem está pronto</div>
+          <div class="level-badge" style="margin-top:10px;">⭐ Nível <span id="homeLevel">1</span></div>
+        </div>
+      </div>
+
+      <div class="progress-wrap card">
+        <strong>Progresso até o próximo nível</strong>
+        <div class="muted" id="xpText">0 / 100 XP</div>
+        <div class="progress-bar"><span id="xpBar"></span></div>
+      </div>
+
+      <div class="stats-grid" style="margin-top:14px;">
+        <div class="stat-card"><strong id="statScore">0</strong>Pontos</div>
+        <div class="stat-card"><strong id="statBest">0</strong>Recorde</div>
+        <div class="stat-card"><strong id="statCorrect">0</strong>Acertos</div>
+        <div class="stat-card"><strong id="statModels">0</strong>Modelos</div>
+      </div>
+
+      <div class="section-card" style="margin-top:14px;">
+        <h2 class="section-title">Como jogar</h2>
+        <div class="stack">
+          <div class="small-note">1. Leia a expressão</div>
+          <div class="small-note">2. Resolva pensando no padrão</div>
+          <div class="small-note">3. Confira, veja a dica e tente de novo</div>
+        </div>
+      </div>
+
+      <div class="stack-lg" style="margin-top:16px;">
+        <button class="btn" id="btnStartGame">Jogar agora</button>
+      </div>
+    </section>
+
+    <section id="screenGame" class="screen" aria-label="Tela do jogo">
+      <div class="game-shell">
+        <div class="game-header card">
+          <button class="icon-btn nav-back" data-target="screenHome" aria-label="Voltar ao lobby">←</button>
+          <div style="flex:1; min-width:0;">
+            <strong id="gamePlayerName">Jogador</strong>
+            <div class="muted">Modo único</div>
+          </div>
+          <div class="pill">⏱️ <span id="gameTimer">00:00</span></div>
+        </div>
+
+        <div class="equation-card card">
+          <div class="equation-meta" id="equationMeta">Aguardando questão...</div>
+          <div class="equation-text" id="equationText">Toque em começar para gerar uma equação.</div>
+          <input id="answerInput" class="input" type="text" placeholder="Digite sua resposta" autocomplete="off" />
+          <div class="message info" id="feedback" style="margin-top:12px;">Pronto para jogar.</div>
+          <div class="progress-wrap" style="margin-top:14px; padding:10px 12px;">
+            <strong>Progresso da partida</strong>
+            <div class="progress-bar"><span id="roundBar"></span></div>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button class="btn green" id="btnCheck">Conferir</button>
+          <button class="btn yellow" id="btnNew">Nova questão</button>
+        </div>
+
+        <div class="toolbar-row">
+          <button class="small-btn" id="btnHint">Dica</button>
+          <button class="small-btn" id="btnSolution">Solução</button>
+          <button class="small-btn" id="btnSpeak">Ler</button>
+          <button class="small-btn" id="btnSkip">Pular</button>
+        </div>
+
+        <div id="hintBox" class="hint-box hidden"></div>
+        <div id="solutionBox" class="solution-box hidden"></div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><strong id="gameScore">0</strong>Pontos</div>
+          <div class="stat-card"><strong id="gameStreak">0</strong>Sequência</div>
+          <div class="stat-card"><strong id="gameCorrect">0</strong>Acertos</div>
+          <div class="stat-card"><strong id="gameLevel">1</strong>Nível</div>
+        </div>
+
+        <div class="teacher-box" id="teacherPanel">Aqui vai aparecer a explicação didática da questão atual.</div>
+      </div>
+    </section>
+
+    <section id="screenProfileView" class="screen" aria-label="Perfil do jogador">
+      <div class="topbar">
+        <button class="icon-btn nav-back" data-target="screenHome" aria-label="Voltar">←</button>
+        <div class="brand"><div class="brand-badge">N</div><div>Perfil</div></div>
+        <button class="icon-btn" id="btnEditProfile">✏️</button>
+      </div>
+
+      <div class="player-card card">
+        <div class="player-avatar"><img id="profileAvatarImg" src="assets/personagens/einstein/base.png" alt="Avatar do perfil" /></div>
+        <div>
+          <strong id="profileName">Jogador</strong>
+          <div class="muted">Personagem criado</div>
+          <div class="level-badge" style="margin-top:8px;">🏆 Recorde <span id="profileBest">0</span></div>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="margin-top:14px;">
+        <div class="stat-card"><strong id="profileXp">0</strong>XP</div>
+        <div class="stat-card"><strong id="profileLevel">1</strong>Nível</div>
+        <div class="stat-card"><strong id="profileAccuracy">0%</strong>Precisão</div>
+        <div class="stat-card"><strong id="profileModels">0</strong>Modelos</div>
+      </div>
+
+      <div class="section-card" style="margin-top:14px;">
+        <h2 class="section-title">Conquistas</h2>
+        <div id="badgeList" class="stack">Nenhuma conquista ainda.</div>
+      </div>
+    </section>
+
+    <section id="screenHistory" class="screen" aria-label="Histórico do jogo">
+      <div class="topbar">
+        <button class="icon-btn nav-back" data-target="screenHome" aria-label="Voltar">←</button>
+        <div class="brand"><div class="brand-badge">N</div><div>Histórico</div></div>
+        <button class="icon-btn" id="btnExport">⬇️</button>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">Últimas respostas</h2>
+        <div id="historyList" class="stack">Nenhuma questão respondida ainda.</div>
+      </div>
+
+      <div class="section-card" style="margin-top:14px;">
+        <h2 class="section-title">Tipos de questão</h2>
+        <div id="generatorList" class="families-grid"></div>
+      </div>
+    </section>
+
+    <section id="screenSettings" class="screen" aria-label="Ajustes e acessibilidade">
+      <div class="topbar">
+        <button class="icon-btn nav-back" data-target="screenHome" aria-label="Voltar">←</button>
+        <div class="brand"><div class="brand-badge">N</div><div>Ajustes</div></div>
+        <button class="icon-btn" id="btnReset">🗑️</button>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">Acessibilidade</h2>
+        <div class="access-grid">
+          <div>
+            <label class="muted" for="fontScale">Fonte</label>
+            <input id="fontScale" type="range" min="0.9" max="1.5" step="0.1" value="1" style="width:100%;" />
+          </div>
+          <div>
+            <label class="muted" for="motionToggle">Animações</label>
+            <select id="motionToggle" class="select">
+              <option value="on" selected>Ligadas</option>
+              <option value="off">Desligadas</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" for="voiceToggle">Leitura por voz</label>
+            <select id="voiceToggle" class="select">
+              <option value="on" selected>Ligada</option>
+              <option value="off">Desligada</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" for="timerToggle">Cronômetro</label>
+            <select id="timerToggle" class="select">
+              <option value="on" selected>Ligado</option>
+              <option value="off">Desligado</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" for="dyslexiaToggle">Leitura facilitada</label>
+            <select id="dyslexiaToggle" class="select">
+              <option value="off" selected>Desligada</option>
+              <option value="on">Ligada</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" for="contrastToggle">Alto contraste</label>
+            <select id="contrastToggle" class="select">
+              <option value="off" selected>Desligado</option>
+              <option value="on">Ligado</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card" style="margin-top:14px;">
+        <h2 class="section-title">Sobre o jogo</h2>
+        <div id="aboutAlgorithm" class="muted"></div>
+      </div>
+    </section>
+
+    <nav id="bottomNav" class="bottom-nav">
+      <button class="nav-btn active" data-target="screenHome">🏠<span>Lobby</span></button>
+      <button class="nav-btn" data-target="screenProfileView">👤<span>Perfil</span></button>
+      <button class="nav-btn" data-target="screenHistory">🕘<span>Histórico</span></button>
+      <button class="nav-btn" data-target="screenSettings">⚙️<span>Ajustes</span></button>
+    </nav>
+  </div>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const $$ = (sel) => [...document.querySelectorAll(sel)];
+
+      const characters = [
+        { id: "einstein", name: "Einstein" },
+        { id: "neymar", name: "Neymar" },
+        { id: "messi", name: "Messi" },
+        { id: "cr7", name: "CR7" },
+        { id: "tesla", name: "Tesla" },
+        { id: "taylor", name: "Taylor" },
+        { id: "eilish", name: "Eilish" },
+        { id: "anitta", name: "Anitta" },
+        { id: "braga", name: "Braga" },
+        { id: "pericles", name: "Péricles" },
+        { id: "alok", name: "Alok" },
+        { id: "sandler", name: "Sandler" },
+        { id: "will", name: "Will" },
+        { id: "luthor", name: "Luthor" }
+      ];
+
+      const randomNames = ["NetoX", "MathKing", "BlueFox", "ÁlgebraPro", "RaizNinja", "NotavelMax", "DeltaBoy", "ManausMath"];
+      const families = [];
+      const ASSET_ROOT = "assets/personagens";
+      const FALLBACK_IMAGE = ASSET_ROOT + "/einstein/base.png";
+
+      const state = {
+        player: {
+          name: "Jogador",
+          characterId: "einstein",
+          imagePath: FALLBACK_IMAGE
+        },
+        currentScreen: "screenProfile",
+        voiceEnabled: true,
+        allowTimer: true,
+        timerSeconds: 0,
+        timerInterval: null,
+        current: null,
+        score: 0,
+        bestScore: 0,
+        correct: 0,
+        wrong: 0,
+        streak: 0,
+        bestStreak: 0,
+        xp: 0,
+        level: 1,
+        totalRounds: 0,
+        targetRounds: 20,
+        history: [],
+        achievements: new Set(),
+        generatedModels: new Set(),
+        familyMap: new Set(),
+        selectedCharacter: "einstein"
+      };
+
+      function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+      function choice(arr) { return arr[randInt(0, arr.length - 1)]; }
+      function maybe(p = 0.5) { return Math.random() < p; }
+      function sup(str) { return str.replace(/\^2/g, "²"); }
+      function announce(text) { $("srAnnouncer").textContent = text; }
+
+      function speak(text) {
+        if (!state.voiceEnabled || !("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "pt-BR";
+        u.rate = .95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function getCharacterById(id) {
+        return characters.find(c => c.id === id) || characters[0];
+      }
+
+      function getCharacterImagePath(characterId) {
+        return ASSET_ROOT + "/" + characterId + "/base.png";
+      }
+
+      function setImageWithFallback(img, path) {
+        img.onerror = () => {
+          if (img.dataset.fallbackApplied === "1") return;
+          img.dataset.fallbackApplied = "1";
+          img.src = FALLBACK_IMAGE;
+        };
+        img.dataset.fallbackApplied = "0";
+        img.src = path;
+      }
+
+      function refreshCharacterPreview() {
+        const character = getCharacterById(state.selectedCharacter);
+        const previewPath = getCharacterImagePath(character.id);
+        setImageWithFallback($("characterPreview"), previewPath);
+        $("selectedCharacterTag").textContent = "👤 Personagem: " + character.name;
+      }
+
+      function renderCharacterGrid() {
+        $("characterGrid").innerHTML = characters.map(character => {
+          return '<button class="character-card ' + (character.id === state.selectedCharacter ? 'selected' : '') + '" data-character="' + character.id + '">' +
+            '<img src="' + getCharacterImagePath(character.id) + '" alt="' + character.name + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMAGE + '\'">' +
+            '<span>' + character.name + '</span>' +
+          '</button>';
+        }).join("");
+
+        $$(".character-card").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.selectedCharacter = btn.dataset.character;
+            renderCharacterGrid();
+            refreshCharacterPreview();
+          });
+        });
+      }
+
+      function showScreen(id, fromNav = false) {
+        $$(".screen").forEach(s => s.classList.remove("active"));
+        $(id).classList.add("active");
+        state.currentScreen = id;
+        const showNav = ["screenHome", "screenProfileView", "screenHistory", "screenSettings"].includes(id);
+        $("bottomNav").classList.toggle("show", showNav);
+        if (showNav) {
+          $$(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.target === id));
+        }
+        if (!fromNav && id === "screenHome") {
+          $$(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.target === "screenHome"));
+        }
+      }
+
+      function updateProfileViews() {
+        $("homeName").textContent = state.player.name;
+        $("gamePlayerName").textContent = state.player.name;
+        $("profileName").textContent = state.player.name;
+        setImageWithFallback($("homeAvatarImg"), state.player.imagePath);
+        setImageWithFallback($("profileAvatarImg"), state.player.imagePath);
+      }
+
+      function renderHistory() {
+        $("historyList").innerHTML = state.history.length ? state.history.map(h => {
+          return '<div class="history-item">' +
+            '<strong>' + h.status + '</strong>' +
+            '<div style="margin-top:6px;">' + h.prompt + '</div>' +
+            '<div class="muted" style="margin-top:6px;">Resposta: ' + h.answer + '</div>' +
+          '</div>';
+        }).join("") : "Nenhuma questão respondida ainda.";
+      }
+
+      function updateStats() {
+        state.level = Math.floor(state.xp / 100) + 1;
+        $("homeLevel").textContent = state.level;
+        $("statScore").textContent = state.score;
+        $("statBest").textContent = state.bestScore;
+        $("statCorrect").textContent = state.correct;
+        $("statModels").textContent = state.generatedModels.size;
+        $("gameScore").textContent = state.score;
+        $("gameStreak").textContent = state.streak;
+        $("gameCorrect").textContent = state.correct;
+        $("gameLevel").textContent = state.level;
+        $("profileBest").textContent = state.bestScore;
+        $("profileXp").textContent = state.xp;
+        $("profileLevel").textContent = state.level;
+        $("profileModels").textContent = state.generatedModels.size;
+        const total = state.correct + state.wrong;
+        $("profileAccuracy").textContent = total ? Math.round((state.correct / total) * 100) + "%" : "0%";
+        $("xpText").textContent = (state.xp % 100) + " / 100 XP";
+        $("xpBar").style.width = (state.xp % 100) + "%";
+      }
+
+      function formatTime(seconds) {
+        const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const s = String(seconds % 60).padStart(2, "0");
+        return m + ":" + s;
+      }
+
+      function startTimer() {
+        if (!state.allowTimer || state.timerInterval) return;
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds++;
+          $("gameTimer").textContent = formatTime(state.timerSeconds);
+        }, 1000);
+      }
+      function stopTimer() {
+        if (state.timerInterval) clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+
+      function addFamily(id, label, description, generator) {
+        families.push({ id, label, description, generator });
+      }
+
+      function buildFamilies() {
+        addFamily("quadradoSomaSimples", "Quadrado da soma", "Use o padrão (a + b)².", () => {
+          const n = randInt(1, 9);
+          return {
+            family: "quadradoSomaSimples",
+            label: "Quadrado da soma",
+            prompt: sup("Desenvolva: (x + " + n + ")^2"),
+            answer: "x^2 + " + (2*n) + "x + " + (n*n),
+            hint: "Primeiro ao quadrado, dobro do produto e último ao quadrado.",
+            solution: sup("(x + " + n + ")^2 = x^2 + " + (2*n) + "x + " + (n*n))
+          };
+        });
+
+        addFamily("quadradoDiferencaSimples", "Quadrado da diferença", "Use o padrão (a - b)².", () => {
+          const n = randInt(1, 9);
+          return {
+            family: "quadradoDiferencaSimples",
+            label: "Quadrado da diferença",
+            prompt: sup("Desenvolva: (x - " + n + ")^2"),
+            answer: "x^2 - " + (2*n) + "x + " + (n*n),
+            hint: "Só muda o sinal do termo do meio.",
+            solution: sup("(x - " + n + ")^2 = x^2 - " + (2*n) + "x + " + (n*n))
+          };
+        });
+
+        addFamily("somaPelaDiferenca", "Soma pela diferença", "Use (a + b)(a - b) = a² - b².", () => {
+          const n = randInt(1, 10);
+          return {
+            family: "somaPelaDiferenca",
+            label: "Soma pela diferença",
+            prompt: sup("Desenvolva: (x + " + n + ")(x - " + n + ")"),
+            answer: "x^2 - " + (n*n),
+            hint: "Os termos do meio se cancelam.",
+            solution: sup("(x + " + n + ")(x - " + n + ") = x^2 - " + (n*n))
+          };
+        });
+
+        addFamily("completarTermo", "Complete o termo do meio", "Descubra o termo faltando.", () => {
+          const n = randInt(1, 9);
+          const plus = maybe();
+          return {
+            family: "completarTermo",
+            label: "Complete a expressão",
+            prompt: sup("Complete: (x " + (plus ? "+" : "-") + " " + n + ")^2 = x^2 __ " + (n*n)),
+            answer: (plus ? "+" : "-") + " " + (2*n) + "x",
+            hint: "O termo faltando é sempre ±2ab.",
+            solution: (plus ? "+" : "-") + " " + (2*n) + "x"
+          };
+        });
+
+        addFamily("fatoracaoBasica", "Fatore", "Reconheça o padrão do quadrado perfeito.", () => {
+          const n = randInt(1, 8);
+          const plus = maybe();
+          return {
+            family: "fatoracaoBasica",
+            label: "Fatoração básica",
+            prompt: sup("Fatore: x^2 " + (plus ? "+" : "-") + " " + (2*n) + "x + " + (n*n)),
+            answer: "(x " + (plus ? "+" : "-") + " " + n + ")^2",
+            hint: "Pense no quadrado de um binômio.",
+            solution: sup("x^2 " + (plus ? "+" : "-") + " " + (2*n) + "x + " + (n*n) + " = (x " + (plus ? "+" : "-") + " " + n + ")^2")
+          };
+        });
+      }
+
+      function tokenize(expr) {
+        const cleaned = expr.toLowerCase().replace(/\s+/g, "").replace(/²/g, "^2").replace(/−/g, "-").replace(/\*/g, "")
+          .replace(/([a-z])(\d)/g, "$1*$2").replace(/(\d)([a-z])/g, "$1*$2").replace(/([a-z])([a-z])/g, "$1*$2");
+        const out = [];
+        let i = 0;
+        while (i < cleaned.length) {
+          const ch = cleaned[i];
+          if ("+-()^*".includes(ch)) { out.push(ch); i++; continue; }
+          if (/\d/.test(ch)) {
+            let n = ch; i++;
+            while (i < cleaned.length && /\d/.test(cleaned[i])) n += cleaned[i++];
+            out.push(n); continue;
+          }
+          if (/[a-z]/.test(ch)) { out.push(ch); i++; continue; }
+          i++;
+        }
+        return out;
+      }
+
+      function addPolys(a, b, factor = 1) {
+        const r = { ...a };
+        for (const k in b) r[k] = (r[k] || 0) + factor * b[k];
+        Object.keys(r).forEach(k => { if (r[k] === 0) delete r[k]; });
+        return r;
+      }
+
+      function multiplyPolys(a, b) {
+        const result = {};
+        for (const k1 in a) {
+          for (const k2 in b) {
+            const c = a[k1] * b[k2];
+            const map = {};
+            (k1 + "," + k2).split(",").filter(Boolean).forEach(part => {
+              const [v,p] = part.split("^");
+              map[v] = (map[v] || 0) + Number(p);
+            });
+            const key = Object.entries(map)
+              .filter(([,p]) => p !== 0)
+              .sort((x,y) => x[0].localeCompare(y[0]))
+              .map(([v,p]) => v + "^" + p)
+              .join(",");
+            result[key] = (result[key] || 0) + c;
+          }
+        }
+        return result;
+      }
+
+      function parsePolynomial(expr) {
+        const tokens = tokenize(expr);
+        let i = 0;
+        function parseExpression() {
+          let left = parseTerm();
+          while (i < tokens.length && (tokens[i] === "+" || tokens[i] === "-")) {
+            const op = tokens[i++];
+            const right = parseTerm();
+            left = addPolys(left, right, op === "+" ? 1 : -1);
+          }
+          return left;
+        }
+        function parseTerm() {
+          let left = parseFactor();
+          while (i < tokens.length && tokens[i] === "*") {
+            i++;
+            left = multiplyPolys(left, parseFactor());
+          }
+          return left;
+        }
+        function parseFactor() {
+          if (tokens[i] === "+") { i++; return parseFactor(); }
+          if (tokens[i] === "-") {
+            i++;
+            const f = parseFactor();
+            return Object.fromEntries(Object.entries(f).map(([k,v]) => [k, -v]));
+          }
+          let base;
+          if (tokens[i] === "(") {
+            i++;
+            base = parseExpression();
+            if (tokens[i] === ")") i++;
+          } else if (/^\d+$/.test(tokens[i] || "")) {
+            base = { "": Number(tokens[i++]) };
+          } else if (/^[a-z]$/.test(tokens[i] || "")) {
+            const v = tokens[i++];
+            base = { [v + "^1"]: 1 };
+          } else {
+            base = { "": 0 };
+          }
+          if (tokens[i] === "^") {
+            i++;
+            const exp = Number(tokens[i++] || 1);
+            let result = { "": 1 };
+            for (let k = 0; k < exp; k++) result = multiplyPolys(result, base);
+            return result;
+          }
+          return base;
+        }
+        return parseExpression();
+      }
+
+      function canonical(poly) {
+        return Object.entries(poly)
+          .filter(([,v]) => v !== 0)
+          .sort((a,b) => {
+            const degA = a[0].split(",").reduce((s,p) => s + (p ? Number(p.split("^")[1]) : 0), 0);
+            const degB = b[0].split(",").reduce((s,p) => s + (p ? Number(p.split("^")[1]) : 0), 0);
+            if (degB !== degA) return degB - degA;
+            return a[0].localeCompare(b[0]);
+          })
+          .map(([k,v]) => v + "|" + k)
+          .join(";") || "0";
+      }
+
+      function equivalent(a, b) {
+        try { return canonical(parsePolynomial(a)) === canonical(parsePolynomial(b)); }
+        catch { return false; }
+      }
+
+      function explainFamily(name) {
+        const map = {
+          quadradoSomaSimples: "Você usou o quadrado da soma: a² + 2ab + b².",
+          quadradoDiferencaSimples: "Você usou o quadrado da diferença: a² - 2ab + b².",
+          somaPelaDiferenca: "Você usou soma pela diferença: a² - b².",
+          completarTermo: "Basta achar o termo do meio usando 2ab.",
+          fatoracaoBasica: "A ideia é reconhecer um trinômio quadrado perfeito."
+        };
+        return map[name] || "Questão gerada automaticamente.";
+      }
+
+      function chooseQuestion() {
+        return choice(families).generator();
+      }
+
+      function renderGeneratorList() {
+        $("generatorList").innerHTML = families.map((f) => '<div class="stat-card"><strong>✓</strong>' + f.label + '</div>').join("");
+      }
+
+      function generateVariationCount() {
+        return families.length * 9 * 2;
+      }
+
+      function registerModel(q) {
+        const key = q.family + "|" + q.prompt;
+        state.generatedModels.add(key);
+        state.familyMap.add(q.family);
+      }
+
+      function newQuestion(focus = true) {
+        const q = chooseQuestion();
+        state.current = q;
+        state.totalRounds++;
+        registerModel(q);
+        $("equationMeta").textContent = q.label + " • Rodada " + state.totalRounds;
+        $("equationText").textContent = q.prompt;
+        $("answerInput").value = "";
+        $("feedback").className = "message info";
+        $("feedback").textContent = "Pensa no padrão e responde.";
+        $("hintBox").classList.add("hidden");
+        $("solutionBox").classList.add("hidden");
+        $("hintBox").textContent = "Dica: " + q.hint;
+        $("solutionBox").textContent = "Solução: " + q.solution;
+        $("teacherPanel").textContent = explainFamily(q.family);
+        const pct = Math.min(100, Math.round((state.totalRounds / state.targetRounds) * 100));
+        $("roundBar").style.width = pct + "%";
+        updateStats();
+        announce("Nova questão: " + q.prompt);
+        if (state.voiceEnabled) speak(q.prompt);
+        if (focus) $("answerInput").focus();
+      }
+
+      function addHistory(status, prompt, answer) {
+        state.history.unshift({ status, prompt, answer });
+        state.history = state.history.slice(0, 20);
+        renderHistory();
+      }
+
+      function renderAchievements() {
+        const labels = {
+          firstCorrect: "🥇 Primeiro acerto",
+          streak5: "🔥 Sequência de 5",
+          streak10: "🚀 Sequência de 10",
+          level3: "⭐ Nível 3",
+          accessibility: "♿ Inclusão em ação",
+          models30: "♾️ 30 questões diferentes"
+        };
+        $("badgeList").innerHTML = state.achievements.size
+          ? [...state.achievements].map(id => '<div class="section-card">' + (labels[id] || id) + '</div>').join("")
+          : "Nenhuma conquista ainda.";
+      }
+
+      function unlockAchievement(id) {
+        if (state.achievements.has(id)) return;
+        state.achievements.add(id);
+        renderAchievements();
+      }
+
+      function evaluateAchievements() {
+        if (state.correct >= 1) unlockAchievement("firstCorrect");
+        if (state.streak >= 5) unlockAchievement("streak5");
+        if (state.streak >= 10) unlockAchievement("streak10");
+        if (state.level >= 3) unlockAchievement("level3");
+        if (state.generatedModels.size >= 30) unlockAchievement("models30");
+      }
+
+      function answerIsCorrect(input, expected) {
+        if (/^\d+$/.test(expected.trim())) return input.trim() === expected.trim();
+        return equivalent(input, expected);
+      }
+
+      function checkAnswer() {
+        if (!state.current) return;
+        const input = $("answerInput").value.trim();
+        if (!input) {
+          $("feedback").className = "message error";
+          $("feedback").textContent = "Digite uma resposta primeiro.";
+          return;
+        }
+        const ok = answerIsCorrect(input, state.current.answer);
+        if (ok) {
+          state.correct++;
+          state.streak++;
+          state.bestStreak = Math.max(state.bestStreak, state.streak);
+          state.score += 10 + state.streak * 2;
+          state.bestScore = Math.max(state.bestScore, state.score);
+          state.xp += 15;
+          $("feedback").className = "message ok";
+          $("feedback").textContent = "Boa! Resposta correta: " + state.current.answer;
+          addHistory("✅ Correta", state.current.prompt, input);
+          speak("Resposta correta");
+        } else {
+          state.wrong++;
+          state.streak = 0;
+          state.score = Math.max(0, state.score - 3);
+          state.xp += 4;
+          $("feedback").className = "message error";
+          $("feedback").textContent = "Quase. Correta: " + state.current.answer;
+          addHistory("❌ Incorreta", state.current.prompt, input);
+          speak("Resposta incorreta");
+        }
+        updateStats();
+        evaluateAchievements();
+      }
+
+      function applyAccessibility() {
+        document.documentElement.style.setProperty("--fontScale", $("fontScale").value);
+        document.documentElement.style.setProperty("--motion", $("motionToggle").value === "on" ? 1 : 0);
+        document.body.classList.toggle("dyslexia-friendly", $("dyslexiaToggle").value === "on");
+        document.body.classList.toggle("high-contrast", $("contrastToggle").value === "on");
+        state.voiceEnabled = $("voiceToggle").value === "on";
+        state.allowTimer = $("timerToggle").value === "on";
+        if (!state.allowTimer) {
+          stopTimer();
+          $("gameTimer").textContent = formatTime(state.timerSeconds);
+        }
+        unlockAchievement("accessibility");
+      }
+
+      function exportReport() {
+        const report = {
+          jogador: state.player,
+          pontuacao: state.score,
+          recorde: state.bestScore,
+          acertos: state.correct,
+          erros: state.wrong,
+          xp: state.xp,
+          nivel: state.level,
+          tempo: formatTime(state.timerSeconds),
+          modelosGerados: state.generatedModels.size,
+          historico: state.history
+        };
+        const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "relatorio-notaveis-play.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+
+      function resetAll() {
+        stopTimer();
+        state.timerSeconds = 0;
+        state.current = null;
+        state.score = 0;
+        state.bestScore = 0;
+        state.correct = 0;
+        state.wrong = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.xp = 0;
+        state.level = 1;
+        state.totalRounds = 0;
+        state.history = [];
+        state.achievements = new Set();
+        state.generatedModels = new Set();
+        state.familyMap = new Set();
+        $("equationMeta").textContent = "Aguardando questão...";
+        $("equationText").textContent = "Toque em começar para gerar uma equação.";
+        $("feedback").className = "message info";
+        $("feedback").textContent = "Tudo resetado.";
+        $("gameTimer").textContent = "00:00";
+        $("roundBar").style.width = "0%";
+        renderHistory();
+        renderAchievements();
+        updateStats();
+      }
+
+      function createProfile(random) {
+        const useRandom = !!random;
+        const randomCharacter = choice(characters);
+        state.selectedCharacter = useRandom ? randomCharacter.id : state.selectedCharacter;
+
+        if (useRandom) {
+          renderCharacterGrid();
+          refreshCharacterPreview();
+        }
+
+        const name = useRandom ? choice(randomNames) : ($("playerName").value.trim() || "Jogador");
+        const imagePath = getCharacterImagePath(state.selectedCharacter);
+
+        state.player = {
+          name,
+          characterId: state.selectedCharacter,
+          imagePath
+        };
+
+        updateProfileViews();
+        updateStats();
+        showScreen("screenHome");
+      }
+
+      function installEvents() {
+        $("btnCreateProfile").addEventListener("click", () => createProfile(false));
+        $("btnRandomProfile").addEventListener("click", () => createProfile(true));
+        $("btnOpenSettings").addEventListener("click", () => showScreen("screenSettings", true));
+        $("btnQuickAccess").addEventListener("click", () => showScreen("screenSettings", true));
+        $("btnEditProfile").addEventListener("click", () => showScreen("screenProfile"));
+        $("btnStartGame").addEventListener("click", () => {
+          showScreen("screenGame");
+          startTimer();
+          newQuestion();
+        });
+        $("btnNew").addEventListener("click", () => newQuestion());
+        $("btnCheck").addEventListener("click", checkAnswer);
+        $("btnHint").addEventListener("click", () => state.current && $("hintBox").classList.remove("hidden"));
+        $("btnSolution").addEventListener("click", () => state.current && $("solutionBox").classList.remove("hidden"));
+        $("btnSpeak").addEventListener("click", () => state.current && speak(state.current.prompt));
+        $("btnSkip").addEventListener("click", () => {
+          if (!state.current) return;
+          state.wrong++;
+          state.streak = 0;
+          addHistory("⏭️ Pulada", state.current.prompt, "Questão pulada");
+          updateStats();
+          newQuestion();
+        });
+        $("btnExport").addEventListener("click", exportReport);
+        $("btnReset").addEventListener("click", resetAll);
+        $("answerInput").addEventListener("keydown", (e) => { if (e.key === "Enter") checkAnswer(); });
+        $$(".nav-back").forEach(btn => btn.addEventListener("click", () => showScreen(btn.dataset.target)));
+        $$(".nav-btn").forEach(btn => btn.addEventListener("click", () => showScreen(btn.dataset.target, true)));
+        ["fontScale","motionToggle","voiceToggle","timerToggle","dyslexiaToggle","contrastToggle"].forEach(id => {
+          $(id).addEventListener("input", applyAccessibility);
+          $(id).addEventListener("change", applyAccessibility);
+        });
+      }
+
+      function boot() {
+        buildFamilies();
+        renderCharacterGrid();
+        refreshCharacterPreview();
+        renderGeneratorList();
+        installEvents();
+        renderHistory();
+        renderAchievements();
+        updateProfileViews();
+        updateStats();
+        applyAccessibility();
+        $("aboutAlgorithm").innerHTML =
+          'O jogo usa <strong>' + families.length + '</strong> tipos de questões com padrões simples de produtos notáveis.<br><br>' +
+          'Estimativa mínima de variações básicas: <strong>' + generateVariationCount() + '</strong>.<br><br>' +
+          'A criação de personagem agora usa só a imagem <strong>base.png</strong> em <strong>assets/personagens/&lt;personagem&gt;/base.png</strong>.';
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
